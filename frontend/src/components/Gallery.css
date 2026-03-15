@@ -1,0 +1,164 @@
+/* src/components/Gallery.css */
+
+.gallery-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.gallery-container h2 {
+  font-size: 32px;
+  margin-bottom: 20px;
+  text-align: center;
+  color: white;
+}
+
+/* Horizontal scroll container */
+.gallery-grid {
+  display: flex;
+  overflow-x: auto; /* allows horizontal scroll */
+  gap: 15px;
+  padding-bottom: 10px;
+  scroll-behavior: smooth;
+}
+
+/* Hide default scrollbar */
+.gallery-grid::-webkit-scrollbar {
+  height: 8px;
+}
+.gallery-grid::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+.gallery-grid::-webkit-scrollbar-track {
+  background: #222;
+}
+
+/* Each image item */
+.gallery-item {
+  position: relative;
+  flex: 0 0 auto; /* prevent shrinking, allow horizontal scroll */
+  width: 200px;
+  height: 200px;
+  border-radius: 12px;
+  cursor: pointer;
+  overflow: hidden;
+   transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+  border: 3px solid rgba(255, 255, 255, 0.5); /* semi-transparent white */
+  border-radius: 12px; /* matches your item rounding */
+}
+/* Add shadow on hover for 3D effect */
+.gallery-item:hover {
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Zoom effect on hover */
+.gallery-item:hover img {
+  transform: scale(1.2);       /* slightly bigger zoom */
+  filter: brightness(1.1);     /* optional: make image a bit brighter */
+}
+
+/* Click to expand zoom - add class "zoomed" in JS later if needed */
+.gallery-item.zoomed img {
+  transform: scale(2); /* zoom bigger */
+  z-index: 999;
+  position: relative;
+}
+
+/* Overlay with time & heart */
+.gallery-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 6px 10px;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  align-items: center;
+  border-radius: 0 0 12px 12px;
+}
+
+.upload-time {
+  font-weight: 500;
+}
+
+.favorite-heart {
+  font-size: 16px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.favorite-heart:hover {
+  color: red;
+}
+
+/* DELETE ICON */
+.delete-icon {
+  cursor: pointer;
+  font-size: 16px;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.delete-icon:hover {
+  color: #ff4d4d;
+  transform: scale(1.2) rotate(10deg);
+}
+
+/* ------------------------- */
+/* Click-to-Zoom Lightbox    */
+/* ------------------------- */
+
+/* Dark semi-transparent overlay behind the zoomed image */
+.zoom-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5); /* dim background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  cursor: pointer; /* click anywhere to close */
+}
+
+/* Zoomed image styling */
+.zoomed-img {
+  max-width: 80%;   /* limit width */
+  max-height: 80%;  /* limit height */
+  border-radius: 12px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+  transition: transform 0.3s ease;
+}
+
+/* Slight zoom effect when hovering the zoomed image */
+.zoomed-img:hover {
+  transform: scale(1.05);
+}
+
+/* Optional: make the gallery mobile-friendly */
+@media (max-width: 768px) {
+  .gallery-item {
+    width: 150px;
+    height: 150px;
+  }
+}
+
+@media (max-width: 500px) {
+  .gallery-item {
+    width: 120px;
+    height: 120px;
+  }
+}

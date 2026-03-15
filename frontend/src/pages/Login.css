@@ -1,0 +1,160 @@
+/* Login.css */
+
+*{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.login-container{
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+/* LEFT SIDE */
+
+.login-left-panel {
+  flex: 1;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;   /* center horizontally */
+  text-align: center;
+  padding: 60px;
+}
+
+.login-left-panel h1 {
+  font-size: 60px;
+  margin-bottom: 25px;
+  font-weight: 800;
+   line-height: 0.8;
+}
+
+.login-left-panel p {
+  font-size: 18px;
+  line-height: 1.6;
+  max-width: 420px;
+  margin-bottom: 30px;
+  color: #d1d1d1;
+}
+
+.learn-more-btn {
+  background: linear-gradient(90deg,#ff7e5f,#feb47b);
+  border: none;
+  padding: 12px 35px;
+  font-size: 16px;
+  color: white;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.learn-more-btn:hover{
+  opacity: 0.85;
+}
+
+
+/* RIGHT SIDE */
+
+.login-right-panel {
+  flex: 1;
+  background: #1f1f1f;
+  display: flex;
+  justify-content: center;
+  align-items: center; /* PERFECT vertical alignment */
+}
+
+/* FORM BOX */
+
+.login-form {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login-form h2 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 25px;
+  text-align: center;
+  border-bottom: 2px solid white;
+  padding-bottom: 6px;
+  width: 100%;
+}
+
+/* LABELS */
+
+.login-form label{
+  font-size: 14px;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+/* INPUTS */
+
+.login-form input {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 20px;
+  border: none;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.2);
+  color: white;
+  font-size: 16px;
+}
+
+.login-form input:focus{
+  background: #444;
+}
+
+/* ERROR */
+
+.error-msg{
+  color: #ff4d4d;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+/* BUTTON */
+
+.submit-btn {
+  width: 100%;
+  padding: 12px 0;
+  background: linear-gradient(90deg,#ff7e5f,#feb47b);
+  border: none;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.submit-btn:hover{
+  opacity: 0.9;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width:900px){
+
+  .login-container{
+    flex-direction: column;
+  }
+
+  .login-left-panel{
+    padding: 50px;
+    text-align: center;
+    align-items: center;
+  }
+
+  .login-left-panel p{
+    max-width: 500px;
+  }
+
+}

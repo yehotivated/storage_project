@@ -1,0 +1,293 @@
+/* Dashboard.css */
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+  background:black;
+}
+
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+  width: 65vw;
+}
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 220px;
+  height: 100vh;
+  background: black;
+  color: white;
+  padding: 30px 20px 30px 20px; /* MENU stays at top */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Menu title */
+.sidebar h3 {
+  margin-bottom: 30px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 28px;
+}
+
+.sidebar nav {
+  margin-top: 250px; /* pushes links lower but keeps MENU on top */
+}
+
+/* Navigation */
+.sidebar nav ul {
+  list-style: none;
+}
+
+.sidebar nav ul li {
+  margin-bottom: 30px;
+}
+
+.sidebar nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 20px;
+  transition: 0.3s;
+}
+
+.sidebar nav ul li a:hover {
+  color: #feb47b;
+}
+
+/* Main dashboard area */
+.dashboard-main {
+  margin-left: 220px; /* keep this because sidebar width is 220px */
+  width: calc(100vw - 220px); /* fill all remaining screen */
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center; /* better centering */
+  text-align: center;
+  background: white;
+  min-height: 100vh;
+}
+
+/* Title */
+.dashboard-main h1 {
+  font-size: 48px;
+  font-weight: 900;
+  margin-bottom: 20px;
+  letter-spacing: 3px;
+}
+
+/* Paragraph */
+.dashboard-main p {
+  font-size: 18px;
+  color: #333;
+}
+
+
+/* ------------------------------- */
+/* Dashboard Content New Sections  */
+/* ------------------------------- */
+
+.dashboard-content {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto; /* center horizontally */
+}
+
+.welcome-summary {
+  text-align: center;
+}
+
+.welcome-summary h2 {
+  font-size: 36px;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.welcome-summary p {
+  font-size: 18px;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.btn-primary {
+  background-color: #feb47b;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  color: #000;
+  transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: #e69150;
+}
+
+.memories-grid {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto; /* scroll if many items */
+  padding-bottom: 10px;
+}
+
+.memories-grid img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.15);
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.memories-grid img:hover {
+  transform: scale(1.1);
+}
+
+section h3 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #444;
+}
+
+
+/* ============================= */
+/* Favorite Memories UI Upgrade  */
+/* ============================= */
+
+.favorite-memories {
+  margin-top: 30px;
+  width: 100%;
+}
+
+.favorite-memories h3 {
+  font-size: 26px;
+  font-weight: 800;
+  margin-bottom: 25px;
+  color: #333;
+  letter-spacing: 1px;
+}
+
+/* Horizontal memory layout */
+.memories-grid {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbar */
+.memories-grid::-webkit-scrollbar {
+  height: 8px;
+}
+
+.memories-grid::-webkit-scrollbar-thumb {
+  background: #feb47b;
+  border-radius: 6px;
+}
+
+.memories-grid::-webkit-scrollbar-track {
+  background: #eee;
+}
+
+/* Favorite image card */
+.memories-grid img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.15);
+  cursor: default; /* removed hover pointer */
+  transition: none; /* disables animation */
+}
+
+/* hover disabled */
+.memories-grid img:hover {
+  transform: none;
+}
+
+/* ------------------------------- */
+/* Responsive tweaks for new sections */
+/* ------------------------------- */
+@media (max-width: 768px) {
+  .welcome-summary h2 {
+    font-size: 28px;
+  }
+
+  .memories-grid img {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+@media (max-width: 500px) {
+  .memories-grid img {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+
+
+
+
+
+
+/* ---------------- */
+/* Responsive */
+/* ---------------- */
+
+@media (max-width: 768px) {
+
+  .sidebar {
+    width: 180px;
+    padding: 25px 15px;
+  }
+
+  .dashboard-main {
+    margin-left: 180px;
+    width: calc(100vw - 180px);
+    padding: 30px;
+  }
+
+  .dashboard-main h1 {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 500px) {
+
+  .sidebar {
+    width: 160px;
+  }
+
+  .dashboard-main {
+    margin-left: 160px;
+    width: calc(100vw - 160px);
+    padding: 20px;
+  }
+
+  .sidebar nav ul li a {
+    font-size: 14px;
+  }
+}
+

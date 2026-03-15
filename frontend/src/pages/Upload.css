@@ -1,0 +1,78 @@
+/* Upload.css */
+
+
+
+
+/* Container for the page */
+.upload-page-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;             /* full width */
+  min-height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Card style */
+.upload-card {
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+}
+
+/* Title */
+.upload-card-title {
+  font-size: 28px;
+  font-weight: 900;
+  color: #333;
+  margin-bottom: 25px;
+}
+
+/* File input */
+.upload-input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-bottom: 25px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Upload button */
+.upload-btn {
+  background-color: #feb47b; /* accent color */
+  color: #000;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.upload-btn:hover {
+  background-color: #e69150;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .upload-card {
+    padding: 25px;
+  }
+
+  .upload-card-title {
+    font-size: 22px;
+  }
+
+  .upload-btn {
+    width: 100%;
+    font-size: 14px;
+  }
+}
